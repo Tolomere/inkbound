@@ -52,6 +52,12 @@ Configure settings to leverage an AI story coach via:
 - **Local Backends**: Ollama or LM Studio.
 - Ask questions about your story state directly inside the Codex drawer or generate fully personalized milestone questions.
 
+### 🎨 Appearance Themes
+
+- **Light & Dark Modes**: Switch the writing interface ambiance between Light and Dark mode via settings.
+- **High-Contrast Readability**: Optimized text, border, and card backgrounds ensure visual comfort and focus during long writing sessions.
+- **Smooth Transitions**: Built-in styling micro-transitions make theme changes feel fluid and polished.
+
 ### 🛡️ Secure Local Persistence, Backups & Logging
 
 - **No Internet Required**: Data is stored locally in `electron-store`.
