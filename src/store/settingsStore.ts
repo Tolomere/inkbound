@@ -35,7 +35,8 @@ const defaultSettings: Settings = {
     'fichtean-curve',
     'story-circle'
   ],
-  logLevel: 'INFO'
+  logLevel: 'INFO',
+  theme: 'light'
 }
 
 export const useSettingsStore = create<SettingsState>((set, get) => ({

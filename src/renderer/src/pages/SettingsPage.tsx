@@ -189,6 +189,37 @@ export default function SettingsPage(): React.JSX.Element {
             </div>
           </div>
 
+          {/* Section 1.5: Appearance Theme */}
+          <div className="border-b border-stone-100 pb-6">
+            <h2 className="text-lg font-serif font-bold text-brand-text-primary mb-3">
+              Appearance Theme
+            </h2>
+            <p className="text-brand-text-secondary text-xs mb-4">
+              Switch the workspace style between Light mode and Dark mode. All elements are optimized for readability in either theme.
+            </p>
+            <div className="flex flex-col gap-2">
+              <label
+                htmlFor="themeSelect"
+                className="text-xs font-semibold uppercase text-brand-text-secondary"
+              >
+                Theme Mode
+              </label>
+              <select
+                id="themeSelect"
+                value={settings.theme || 'light'}
+                onChange={async (e) => {
+                  const val = e.target.value as 'light' | 'dark'
+                  await updateSettings({ theme: val })
+                  showFeedback('Theme preference updated.')
+                }}
+                className="w-full bg-stone-50 border border-stone-200 rounded-lg px-3 py-2 text-sm text-brand-text-primary focus:outline-none focus:border-brand-primary"
+              >
+                <option value="light">Light Mode</option>
+                <option value="dark">Dark Mode</option>
+              </select>
+            </div>
+          </div>
+
           {/* Section 2: Backup Preferences */}
           <div className="border-b border-stone-100 pb-6">
             <h2 className="text-lg font-serif font-bold text-brand-text-primary mb-3">

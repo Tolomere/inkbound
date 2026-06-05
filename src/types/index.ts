@@ -111,6 +111,7 @@ export interface Settings {
   openrouterModel: string
   enabledFrameworks?: FrameworkId[]
   logLevel?: 'DEBUG' | 'INFO' | 'WARN' | 'ERROR'
+  theme?: 'light' | 'dark'
 }
 
 export interface MilestoneTemplate {

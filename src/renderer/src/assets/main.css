@@ -6,13 +6,141 @@
   --font-serif: 'Lora', Georgia, serif;
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
 
-  --color-brand-bg: #fafaf8;
-  --color-brand-primary: #2563eb;
-  --color-brand-reward: #d97706;
-  --color-brand-success: #16a34a;
-  --color-brand-dormant: #92400e;
-  --color-brand-text-primary: #1c1917;
-  --color-brand-text-secondary: #78716c;
+  /* Custom variables mapped to system theme values */
+  --color-brand-bg: var(--sys-brand-bg);
+  --color-brand-primary: var(--sys-brand-primary);
+  --color-brand-reward: var(--sys-brand-reward);
+  --color-brand-success: var(--sys-brand-success);
+  --color-brand-dormant: var(--sys-brand-dormant);
+  --color-brand-text-primary: var(--sys-text-primary);
+  --color-brand-text-secondary: var(--sys-text-secondary);
+
+  /* Mapping standard Tailwind colors so they toggle with themes */
+  --color-white: var(--sys-white);
+  --color-stone-50: var(--sys-stone-50);
+  --color-stone-100: var(--sys-stone-100);
+  --color-stone-150: var(--sys-stone-150);
+  --color-stone-200: var(--sys-stone-200);
+  --color-stone-300: var(--sys-stone-300);
+  --color-stone-400: var(--sys-stone-400);
+  --color-stone-500: var(--sys-stone-500);
+  --color-stone-600: var(--sys-stone-600);
+  --color-stone-700: var(--sys-stone-700);
+  --color-stone-800: var(--sys-stone-800);
+  --color-stone-900: var(--sys-stone-900);
+  --color-stone-950: var(--sys-stone-950);
+
+  /* Amber variations */
+  --color-amber-50: var(--sys-amber-50);
+  --color-amber-100: var(--sys-amber-100);
+  --color-amber-200: var(--sys-amber-200);
+  --color-amber-250: var(--sys-amber-250);
+  --color-amber-900: var(--sys-amber-900);
+
+  /* Green variations */
+  --color-green-50: var(--sys-green-50);
+  --color-green-100: var(--sys-green-100);
+  --color-green-200: var(--sys-green-200);
+  --color-green-700: var(--sys-green-700);
+
+  /* Red variations */
+  --color-red-50: var(--sys-red-50);
+  --color-red-100: var(--sys-red-100);
+  --color-red-200: var(--sys-red-200);
+  --color-red-700: var(--sys-red-700);
+
+  /* Blue variations */
+  --color-blue-50: var(--sys-blue-50);
+  --color-blue-100: var(--sys-blue-100);
+}
+
+:root {
+  /* LIGHT MODE (Default) */
+  --sys-brand-bg: #fafaf8;
+  --sys-brand-primary: #2563eb;
+  --sys-brand-reward: #d97706;
+  --sys-brand-success: #16a34a;
+  --sys-brand-dormant: #92400e;
+  --sys-text-primary: #1c1917;
+  --sys-text-secondary: #78716c;
+
+  --sys-white: #ffffff;
+  --sys-stone-50: #fafaf9;
+  --sys-stone-100: #f5f5f4;
+  --sys-stone-150: #ebebeb;
+  --sys-stone-200: #e7e5e4;
+  --sys-stone-300: #d6d3d1;
+  --sys-stone-400: #a8a29e;
+  --sys-stone-500: #78716c;
+  --sys-stone-600: #57534e;
+  --sys-stone-700: #44403c;
+  --sys-stone-800: #292524;
+  --sys-stone-900: #1c1917;
+  --sys-stone-950: #0c0a09;
+
+  --sys-amber-50: #fffbeb;
+  --sys-amber-100: #fef3c7;
+  --sys-amber-200: #fde68a;
+  --sys-amber-250: #fde68a;
+  --sys-amber-900: #78350f;
+
+  --sys-green-50: #f0fdf4;
+  --sys-green-100: #dcfce7;
+  --sys-green-200: #bbf7d0;
+  --sys-green-700: #15803d;
+
+  --sys-red-50: #fef2f2;
+  --sys-red-100: #fee2e2;
+  --sys-red-200: #fecaca;
+  --sys-red-700: #b91c1c;
+
+  --sys-blue-50: #eff6ff;
+  --sys-blue-100: #dbeafe;
+}
+
+:root[data-theme="dark"],
+.dark {
+  /* DARK MODE */
+  --sys-brand-bg: #141416;
+  --sys-brand-primary: #3b82f6;
+  --sys-brand-reward: #f59e0b;
+  --sys-brand-success: #22c55e;
+  --sys-brand-dormant: #b45309;
+  --sys-text-primary: #f4f4f5;
+  --sys-text-secondary: #a1a1aa;
+
+  --sys-white: #1e1e24;
+  --sys-stone-50: #26262d;
+  --sys-stone-100: #303038;
+  --sys-stone-150: #373742;
+  --sys-stone-200: #444450;
+  --sys-stone-300: #555564;
+  --sys-stone-400: #7a7a85;
+  --sys-stone-500: #a1a1aa;
+  --sys-stone-600: #d4d4d8;
+  --sys-stone-700: #e4e4e7;
+  --sys-stone-800: #f4f4f5;
+  --sys-stone-900: #fafafa;
+  --sys-stone-950: #ffffff;
+
+  --sys-amber-50: #2d1a03;
+  --sys-amber-100: #452403;
+  --sys-amber-200: #78350f;
+  --sys-amber-250: #92400e;
+  --sys-amber-900: #fef3c7;
+
+  --sys-green-50: #052e16;
+  --sys-green-100: #064e3b;
+  --sys-green-200: #065f46;
+  --sys-green-700: #4ade80;
+
+  --sys-red-50: #450a0a;
+  --sys-red-100: #7f1d1d;
+  --sys-red-200: #991b1b;
+  --sys-red-700: #fca5a5;
+
+  --sys-blue-50: #172554;
+  --sys-blue-100: #1e3a8a;
 }
 
 body {
@@ -22,4 +150,11 @@ body {
   min-height: 100vh;
   margin: 0;
   overflow-x: hidden;
+}
+
+/* Micro-transitions for interactive colors to provide a premium feel */
+*, *::before, *::after {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 200ms;
 }

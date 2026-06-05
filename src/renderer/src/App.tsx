@@ -17,6 +17,7 @@ import StoreErrorPage from './pages/StoreErrorPage'
 function AppBootstrap(): React.JSX.Element {
   const navigate = useNavigate()
   const welcomeDismissed = useUIStore((state) => state.welcomeDismissed)
+  const theme = useSettingsStore((state) => state.settings.theme) || 'light'
 
   const hydrateSettings = useSettingsStore((state) => state.hydrate)
   const hydrateProjects = useProjectStore((state) => state.hydrate)
@@ -75,6 +76,16 @@ function AppBootstrap(): React.JSX.Element {
 
     bootstrapStore()
   }, [hydrateSettings, hydrateProjects, navigate])
+
+  // Sync theme with DOM
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme)
+    if (theme === 'dark') {
+      document.documentElement.classList.add('dark')
+    } else {
+      document.documentElement.classList.remove('dark')
+    }
+  }, [theme])
 
   // Hook Menu Accelerator for Ctrl+, (Settings)
   useEffect(() => {

@@ -53,7 +53,8 @@ const defaultStore: InkboundStore = {
       'fichtean-curve',
       'story-circle'
     ],
-    logLevel: 'INFO'
+    logLevel: 'INFO',
+    theme: 'light'
   }
 }
 
